@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran - Sari Wahyuni</title>
+    <style>
+        /* Reset dan styling dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        /* Container utama */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Bagian pembayaran */
+        .payment-section {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .payment-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .payment-title i {
+            font-size: 1.8rem;
+            margin-right: 10px;
+        }
+        
+        .payment-title h2 {
+            font-size: 1.5rem;
+        }
+        
+        .payment-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .payment-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s, background 0.3s;
+        }
+        
+        .payment-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .payment-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: #a8d8ff;
+        }
+        
+        .payment-info {
+            font-size: 1.1rem;
+            word-break: break-all;
+        }
+        
+        /* QRIS Section */
+        .qris-section {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .qris-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .qris-placeholder {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #4a9eff;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(74, 158, 255, 0.4);
+        }
+        
+        .btn:hover {
+            background: #2d8cff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(74, 158, 255, 0.6);
+        }
+        
+        /* Musik controls */
+        .music-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .music-info {
+            font-size: 0.9rem;
+        }
+        
+        .music-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Responsif */
+        @media (max-width: 600px) {
+            .payment-details {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Pembayaran Online</h1>
+            <p class="subtitle">Transfer ke rekening berikut untuk menyelesaikan pembayaran</p>
+        </header>
+        
+        <section class="payment-section">
+            <div class="payment-title">
+                <i>💳</i>
+                <h2>Transfer via DANA</h2>
+            </div>
+            <div class="payment-details">
+                <div class="payment-item">
+                    <h3>Nomor DANA</h3>
+                    <p class="payment-info">0881010203627</p>
+                </div>
+                <div class="payment-item">
+                    <h3>Atas Nama</h3>
+                    <p class="payment-info">SARI WAHYUNI</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="payment-section">
+            <div class="payment-title">
+                <i>💳</i>
+                <h2>Transfer via GOPAY</h2>
+            </div>
+            <div class="payment-details">
+                <div class="payment-item">
+                    <h3>Nomor GOPAY</h3>
+                    <p class="payment-info">0881010203627</p>
+                </div>
+                <div class="payment-item">
+                    <h3>Atas Nama</h3>
+                    <p class="payment-info">SARI WAHYUNI</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="qris-section">
+            <h2 class="qris-title">QRIS</h2>
+            <div class="qris-placeholder">
+                [Kode QR akan ditampilkan di sini]
+            </div>
+            <a href="https://whatsapp.com/channel/0029VbAgmO184OmHuXJ9gj0t" class="btn" target="_blank">Konfirmasi Pembayaran</a>
+        </section>
+    </div>
+    
+    <div class="music-controls">
+        <div class="music-info">Phonk Brazil</div>
+        <button class="music-btn" id="playBtn">▶️</button>
+        <button class="music-btn" id="pauseBtn">⏸️</button>
+    </div>
+    
+    <footer>
+        <p>&copy; 2023 Pembayaran Online. Semua hak dilindungi.</p>
+    </footer>
+    
+    <audio id="bgMusic" loop>
+        <!-- Karena keterbatasan, kita akan menggunakan placeholder untuk musik -->
+        <!-- Dalam implementasi nyata, Anda perlu mengganti dengan URL musik phonk Brazil yang sesuai -->
+        <source src="#" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+    
+    <script>
+        // Kontrol musik
+        const audio = document.getElementById('bgMusic');
+        const playBtn = document.getElementById('playBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        
+        // Untuk demo, kita akan menggunakan placeholder
+        // Dalam implementasi nyata, ganti dengan URL musik yang valid
+        // audio.src = "URL_MUSIK_PHONK_BRAZIL.mp3";
+        
+        playBtn.addEventListener('click', () => {
+            audio.play().catch(e => {
+                console.log("Autoplay diblokir. Silakan klik tombol play.");
+                alert("Untuk mendengarkan musik, silakan klik tombol play. Musik phonk Brazil akan diputar.");
+            });
+        });
+        
+        pauseBtn.addEventListener('click', () => {
+            audio.pause();
+        });
+        
+        // Efek scroll halus untuk semua link
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
